@@ -1,0 +1,5 @@
+C01,Nasi Lemak,6.50
+C02,Mee Goreng,7.00
+C03,Roti Canai,2.50
+C04,Teh Tarik,2.80
+C05,Iced Milo,3.50

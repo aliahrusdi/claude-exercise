@@ -1,0 +1,96 @@
+// CSC404 Programming II - Files
+// Lab duration: 105 minutes
+// The starter compiles as supplied. Keep menu.txt and sales.txt in the same folder.
+// The TODO function stubs return placeholder values; they are not finished solutions.
+
+#include <iostream>
+#include <iomanip>
+#include <fstream>
+#include <string>
+using namespace std;
+
+const int MAX_ITEMS = 10;
+
+int loadMenu(string fileName, string codes[], string names[], double prices[], int maxSize);
+int findItem(const string codes[], int count, string code);
+void processSales(string fileName, const string codes[], const double prices[], int count,
+                  int qtySold[], double &revenue, int &invalid);
+void displayMenu(const string codes[], const string names[], const double prices[], int count);
+
+int main()
+{
+    cout << fixed << setprecision(2);
+
+    cout << "PART A - Read and copy a file" << endl;
+    // TODO A1: Open menu.txt. If it is open, display every line with its line number
+    // using while (getline(...)), close it and display the number of lines.
+    // Otherwise display "menu.txt not found" and end the program with return 0.
+
+    // TODO A2: Copy menu.txt to backup_menu.txt line by line: open one ifstream and one
+    // ofstream, write each line read, then close both files.
+
+    // TODO A3: Count the lines in backup_menu.txt and display the count.
+
+    cout << "\nPART B - Load the menu" << endl;
+    string codes[MAX_ITEMS];
+    string names[MAX_ITEMS];
+    double prices[MAX_ITEMS];
+    int count = 0;
+    // TODO B1: Read menu.txt into the three parallel arrays (code,name,price per line).
+    // PART C: Replace this code with count = loadMenu("menu.txt", codes, names, prices, MAX_ITEMS);
+    // TODO B2: Call displayMenu() and display the number of items loaded.
+
+    cout << "\nPART C - Process sales.txt" << endl;
+    int qtySold[MAX_ITEMS] = {0};
+    double revenue = 0.0;
+    int invalid = 0;
+    // TODO C4: Display findItem(codes, count, "C04") and findItem(codes, count, "C09").
+    // Call processSales("sales.txt", codes, prices, count, qtySold, revenue, invalid),
+    // then display qtySold for every item, the revenue and the number of invalid lines.
+
+    cout << "\nPART D - New orders and daily report" << endl;
+    int orders;
+    cout << "Enter number of new orders: ";
+    cin >> orders;
+    // TODO D1: Open neworders.txt for writing. For each order read a code and a quantity.
+    // Re-prompt while the quantity is not 1 to 20. If findItem() returns -1 display
+    // "Unknown item" and do not write it; otherwise write code,quantity. Close the file.
+
+    // TODO D2: Call processSales() again for neworders.txt so the new orders are added
+    // to the same qtySold, revenue and invalid variables.
+
+    // TODO D3: Write daily_report.txt: one line per item (code, name, quantity, amount),
+    // then the total revenue and the best seller (highest quantity, first if tied).
+    // Close it, then display daily_report.txt with while (getline(...)).
+    return 0;
+}
+
+void displayMenu(const string codes[], const string names[], const double prices[], int count)
+{
+    // Provided read-only display helper. Do not change this function.
+    for (int i = 0; i < count; i++)
+        cout << left << setw(5) << codes[i] << setw(14) << names[i]
+             << "RM" << fixed << setprecision(2) << prices[i] << endl;
+}
+
+int loadMenu(string fileName, string codes[], string names[], double prices[], int maxSize)
+{
+    // TODO C1: Move the B1 code here. Return -1 if the file is not open,
+    // otherwise return the number of items read.
+    return 0; // Replace this placeholder.
+}
+
+int findItem(const string codes[], int count, string code)
+{
+    // TODO C2: Linear search. Return the index of code, or -1 if not found.
+    return -1; // Replace this placeholder.
+}
+
+void processSales(string fileName, const string codes[], const double prices[], int count,
+                  int qtySold[], double &revenue, int &invalid)
+{
+    // TODO C3: Open fileName (do nothing if it is not open). Read each line code,quantity
+    // with while (getline(inFile, code, ',')), then >> quantity and ignore().
+    // For a known code add quantity to qtySold[index] and quantity * price to revenue.
+    // For an unknown code add 1 to invalid. Close the file.
+}
