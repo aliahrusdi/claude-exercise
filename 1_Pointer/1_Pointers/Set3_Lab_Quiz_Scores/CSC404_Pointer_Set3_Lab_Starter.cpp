@@ -230,4 +230,13 @@ int main()
     quiz = 0;
 
     return 0;
+
+    // explain (1) the difference between *(quiz + i) and *quiz + i, 
+    // *(quiz + i) moves to element i first, then reads its value (same as quiz[i]).
+    // *quiz + i reads the first element, then adds i to that number.
+    // Example: if quiz = {12, 18}, *(quiz + 1) = 18 but *quiz + 1 = 13.
+
+    // and (2) what pBest - quiz calculates.
+    // pBest - quiz gives the index of the highest score (how many elements pBest is from the start). 
+    // Adding 1 turns it into the student number.
 }
