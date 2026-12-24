@@ -34,18 +34,75 @@ int main()
     int oldReading = 1520;
     int newReading = 1385;
     // TODO A1: Display the units between the two readings using abs().
+    cout << "Units between readings : " << abs(newReading - oldReading) << endl;
 
     double rawReading = 1748.6;
     // TODO A2: Display rawReading rounded down with floor().
+    cout << "Meter shows            : " << floor(rawReading) << endl;
 
     char blockCode = 'b';
     char roomDigit = '7';
     // TODO A3: Use isalpha(), isupper() and isdigit() to display Yes or No
     // for each test in the handout.
 
+    // 1. isalpha()
+    cout << "blockCode is a letter  : ";
+    if (isalpha(blockCode))
+    {
+        cout << "Yes" << endl;
+    }
+
+    else
+    {
+        cout << "No" << endl;
+    }
+    
+    // 2. isupper()
+    cout << "blockCode is uppercase : ";
+    if (isupper(blockCode))
+    {
+        cout << "Yes" << endl;
+    }
+
+    else
+    {
+        cout << "No" << endl;
+    }
+    
+    // 3. isdigit()]
+    cout << "roomDigit is a digit   : ";
+    if (isdigit(roomDigit))
+    {
+        cout << "Yes" << endl;
+    }
+
+    else
+    {
+        cout << "No" << endl;
+    }
+    
+    // 1. Explain why '7' is a char and not an int in this test, 
+    // '7' is a char because it is written in single quotes, so it is stored
+    // as a character (ASCII code 55), not as the number 7.
+    // isdigit() checks whether a character is a digit from '0' to '9'.
+    // The int 7 without quotes is a number for calculation, not the character '7'.
+
+    // 2. and name the header file needed for the three character functions.
+    // Header file needed for isalpha(), isupper() and isdigit(): <cctype>
+
     cout << "\nPART B - Function checks" << endl;
     // TODO B4: Display unitsUsed(1520, 1385), energyCharge(150),
     // energyCharge(250), energyCharge(420) and serviceTax(138.92, 420).
+    cout << "unitsUsed(1520, 1385)   : " << unitsUsed(1520, 1385) << endl;
+    cout << "energyCharge(150)       : RM" << energyCharge(150) << endl;
+    cout << "energyCharge(250)       : RM" << energyCharge(250) << endl;
+    cout << "energyCharge(420)       : RM" << energyCharge(420) << endl;
+    cout << "serviceTax(138.92, 420) : RM" << serviceTax(138.92, 420) << endl;
+
+    // Show your working for energyCharge(250) on paper before running the program.
+    // return TIER1_LIMIT * TIER1_RATE + (units - TIER1_LIMIT) * TIER2_RATE;
+    // = 200 * 0.218 + (250 - 200) * 0.334
+    // = 60.30
 
     cout << "\nPART C - Reference parameters" << endl;
     double testBill = 60.30;
@@ -89,20 +146,41 @@ void displayBill(int units, double charge, double tax, double bill, bool rebateG
 int unitsUsed(int previous, int current)
 {
     // TODO B1: Return the absolute difference between current and previous.
-    return 0; // Replace this placeholder.
+    return abs(current - previous); // Replace this placeholder.
 }
 
 double energyCharge(int units)
 {
     // TODO B2: Return the tiered charge described in the handout.
-    return 0.0; // Replace this placeholder.
+    if (units <= TIER1_LIMIT)
+    {
+        return units * TIER1_RATE; // Replace this placeholder.
+    }
+    
+    else if (units <= TIER2_LIMIT)
+    {
+        return TIER1_LIMIT * TIER1_RATE + (units - TIER1_LIMIT) * TIER2_RATE; // Replace this placeholder.
+    }
+    
+    else
+    {
+        return TIER1_LIMIT * TIER1_RATE + (TIER2_LIMIT - TIER1_LIMIT) * TIER2_RATE + (units - TIER2_LIMIT) * TIER3_RATE; // Replace this placeholder.
+    }
 }
 
 double serviceTax(double charge, int units)
 {
     // TODO B3: Return charge * TAX_RATE when units is more than TIER2_LIMIT.
-    // Otherwise return 0.0.
-    return 0.0; // Replace this placeholder.
+    if (units > TIER2_LIMIT)
+    {
+        return charge * TAX_RATE; // Replace this placeholder.
+    }
+    
+    else
+    {
+        // Otherwise return 0.0.
+        return 0.0; // Replace this placeholder.  
+    }
 }
 
 void readMeter(int &previous, int &current)
