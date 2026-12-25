@@ -111,16 +111,51 @@ int main()
     double testBalance = 0.0;
     // TODO C4: Call applyRebate(testBill, 250, 3, testRebate) and display testBill.
     // Then call splitBill(testBill, 3, testShare, testBalance) and display both results.
+    applyRebate(testBill, 250, 3, testRebate);
+    cout << "Bill after rebate : RM" << testBill << endl;
+    splitBill(testBill, 3, testShare, testBalance);
+    cout << "Share per person  : RM" << testShare << endl;
+    cout << "Balance           : RM" << testBalance << endl;
 
     cout << "\nPART D - Room bill" << endl;
     int previous, current, occupants;
     // TODO D1: Call readMeter(previous, current) to read both readings,
     // then read the number of occupants.
+    readMeter(previous, current);
+    cout << "Enter how many occupants: ";
+    cin >> occupants;
 
     // TODO D2: If occupants is less than 1, display "Invalid number of occupants".
+    if (occupants < 1)
+    {
+        cout << "Invalid number of occupants" << endl;
+    }
+    
+    else
+    {
         // TODO D3: Calculate units, charge, tax and bill = charge + tax.
+        int unit;
+        double charge;
+        double tax;
+        double bill;
+        
+        unit = unitsUsed(previous, current);
+        charge = energyCharge(unit);
+        tax = serviceTax(charge, unit);
+        bill = charge + tax;
+
         // Declare bool rebateGiven = false, apply the rebate, split the bill,
+        bool rebateGiven = false;
+        double share;
+        double balance;
+
+        applyRebate(bill, unit, occupants, rebateGiven);
+        splitBill(bill, occupants, share, balance);
+
         // then call displayBill().
+        displayBill(unit, charge, tax, bill, rebateGiven, occupants, share, balance);
+    }
+    
     return 0;
 }
 
@@ -187,16 +222,33 @@ void readMeter(int &previous, int &current)
 {
     // TODO C1: Prompt for and read the previous and current meter readings
     // into the two reference parameters.
+    cout << "Enter previous meter : ";
+    cin >> previous;
+
+    cout << "Enter current meter  : ";
+    cin >> current;
 }
 
 void applyRebate(double &bill, int units, int occupants, bool &rebateGiven)
 {
     // TODO C2: If (double)units / occupants is 100 or less, subtract REBATE
     // from bill and set rebateGiven to true. Otherwise change nothing.
+    if ((double)units / occupants <= 100)
+    {
+        bill = bill - REBATE;
+        rebateGiven = true;
+    }
 }
+
+// Explain why the cast to double is needed
+// because  the parameter for units is int
 
 void splitBill(double bill, int occupants, double &share, double &balance)
 {
     // TODO C3: Convert bill to sen, give every occupant an equal whole-sen share
     // and put the remaining sen in balance. See the formula in the handout.
+    int totalSen = (int)floor(bill * 100 + 0.5);
+    int shareSen = totalSen / occupants;
+    share   = shareSen / 100.0;
+    balance = (totalSen - shareSen * occupants) / 100.0;
 }
