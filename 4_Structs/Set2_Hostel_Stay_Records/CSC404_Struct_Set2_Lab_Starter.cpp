@@ -15,12 +15,21 @@ const double DISCOUNT = 0.10;      // 10% long-stay discount
 struct Date
 {
     // TODO A1: Declare the three Date members in the order in the handout.
+    int day;
+    int month;
+    int year;
 };
 
 struct Resident
 {
     // TODO A1: Declare all six Resident members in the order in the handout.
+    string id;
+    string name;
     // checkIn is a Date (a struct within a struct).
+    Date checkIn;
+    int nights;
+    double rate;
+    double charge;
 };
 
 bool sameDate(Date a, Date b);
@@ -35,9 +44,31 @@ int main()
 
     cout << "PART A - Record basics" << endl;
     // TODO A2: Declare and initialise demo using the handout data.
+    Resident demo = {"R00", "Demo Student", {1, 3, 2026}, 3, 30.00, 0.00};
+
     // TODO A3: Declare backup, copy demo to backup, then change demo.checkIn.day to 15.
     // Display both check-in dates as day/month/year.
+    Resident backup;
+    backup = demo;
+    demo.checkIn.day = 15;
+    cout << "demo check-in   : " << demo.checkIn.day << "/" << demo.checkIn.month << "/" << demo.checkIn.year << endl;
+    cout << "backup check-in : " << backup.checkIn.day << "/" << backup.checkIn.month << "/" << backup.checkIn.year << endl;
+
     // TODO A4: Compare the two check-in dates member by member and display a message.
+    if (demo.checkIn.day == backup.checkIn.day && demo.checkIn.month == backup.checkIn.month && demo.checkIn.year == backup.checkIn.year)
+    {
+        cout << "Same check-in date" << endl; 
+    }
+
+    else
+    {
+        cout <<  "Different check-in date" << endl;
+    }
+    
+    // Explain why if (demo.checkIn == backup.checkIn) is not valid
+    // Because C++ does not provide the == operator for a struct automatically.
+    // We must compare the members one by one, such as demo.checkIn.day == backup.checkIn.day 
+    // or demo.checkIn.month == backup.checkIn.month or demo.checkIn.year == backup.checkIn.year
 
     Resident residents[RESIDENT_COUNT] = {
         {"R01", "Aina Zulkifli", {10, 3, 2026}, 4,  35.00, 0.00},
