@@ -77,14 +77,63 @@ int main()
         {"R04", "Hakim Osman",   {12, 3, 2026}, 10, 30.00, 0.00}
     };
 
+    // identify the value of residents[3].checkIn.month 
+    // residents[3].checkIn.month = 3
+    
+    // and explain why it needs two dot operators
+    // Because checkIn is a struct inside the Resident struct (nested struct).
+    // The first dot accesses checkIn from residents[3],
+    // and the second dot accesses month from checkIn.
+
     cout << "\nPART B - Initial stay report" << endl;
     // TODO B1: Use a loop to calculate each record's charge = nights * rate,
     // less DISCOUNT when nights is LONG_STAY or more, and assign it to the charge member.
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        residents[i].charge = residents[i].nights * residents[i].rate;
+
+        if (residents[i].nights >= LONG_STAY)
+        {
+            residents[i].charge = residents[i].charge - residents[i].charge * DISCOUNT;
+        }
+        
+    }
+    
     // PART C: Replace the manual calculation with refreshCharge(residents[i]).
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        refreshCharge(residents[i]);
+    }
+    
     // TODO B2: Call displayResident for each record. Display the total charge and
     // the number of residents who checked in during month 3.
+    double totalCharge = 0.0;
+    int countResidents = 0;
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        displayResident(residents[i]);
+        totalCharge = totalCharge + residents[i].charge;
+
+        if (residents[i].checkIn.month == 3)
+        {
+            countResidents++;
+        }
+    }
+    cout << "Total charge    : RM" << totalCharge << endl;
+    cout << "March check-ins : " << countResidents << endl;
+
     // TODO C5: Count and display the residents whose check-in date is the same as
     // residents[1].checkIn by calling sameDate().
+    int countSame = 0;
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        if (sameDate(residents[i].checkIn, residents[1].checkIn))
+        {
+            countSame++;
+        }
+    }
+    cout << "Same date as R02 : " << countSame << endl;
+    
 
     cout << "\nPART D - Extend a stay" << endl;
     string searchId;
@@ -93,6 +142,16 @@ int main()
     int index = -1;
 
     // TODO D1: Sequentially search residents by id. Set index when found.
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        if (residents[i].id == searchId)
+        {
+            index = i;
+            break;
+        }
+        
+    }
+    
 
     if (index == -1)
     {
@@ -106,9 +165,25 @@ int main()
         // TODO D2: Create proposed using extendStay(residents[index], extra).
         // Display the original and proposed records BEFORE committing.
         // Commit using record assignment: residents[index] = proposed;
+        Resident proposed;
+        proposed = extendStay(residents[index], extra);
+        cout << "Original Records :";
+        displayResident(residents[index]);
+        cout << "Proposed Records :";
+        displayResident(proposed);
+        residents[index] = proposed;
     }
+    cout << endl;
 
     // TODO D3: Display all records and the new total charge.
+    double newTotalCharge = 0.0;
+    for (int i = 0; i < RESIDENT_COUNT; i++)
+    {
+        displayResident(residents[i]);
+        newTotalCharge = newTotalCharge + residents[i].charge;
+    }
+    cout << "Total Charge : RM" << newTotalCharge << endl;
+
     return 0;
 }
 
@@ -123,23 +198,36 @@ void displayResident(const Resident &r)
 bool sameDate(Date a, Date b)
 {
     // TODO C1: Return true only if day, month and year all match.
+    if (a.day == b.day && a.month == a.month && a.year == a.year)
+    {
+        return true; // Replace this placeholder.
+    }
     return false; // Replace this placeholder.
 }
 
 double calcCharge(int nights, double rate)
 {
     // TODO C2: Return nights * rate, less DISCOUNT when nights is LONG_STAY or more.
-    return 0.0; // Replace this placeholder.
+    double charge;
+    charge = nights * rate;
+    if (nights >= LONG_STAY)
+    {
+        charge = charge - charge * DISCOUNT;
+    }
+    return charge; // Replace this placeholder.
 }
 
 void refreshCharge(Resident &r)
 {
     // TODO C3: Update r.charge by calling calcCharge with the record's members.
+    r.charge = calcCharge(r.nights, r.rate);
 }
 
 Resident extendStay(Resident r, int extraNights)
 {
     // TODO C4: Add extraNights to nights in this local copy.
     // Call refreshCharge(r), then return the updated record.
+    r.nights = r.nights + extraNights;
+    refreshCharge(r);
     return r;
 }
